@@ -10,6 +10,7 @@ ENV = 'staging'
 DEBUG = True
 
 SECRET_KEY = os.environ.get('DJANGO_SECRET', '')
+CSRF_TRUSTED_ORIGINS = ["https://staging-api.seamless-studio.com", "https://*.staging-api.seamless-studio.com"]
 
 DATABASES = {
     'default': {
