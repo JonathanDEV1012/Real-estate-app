@@ -35,6 +35,8 @@ kustomization.yaml
 *settings_secrets.py
 *.pem
 *.env
+*.cer
+*.key
 
 # vscode settings
 .vscode/*
