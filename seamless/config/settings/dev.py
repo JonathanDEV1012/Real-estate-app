@@ -5,17 +5,27 @@ Django settings for Dev environment
 """
 
 from .default import *
+import os
 
 ENV = 'dev'
 DEBUG = True
 
+POSTGRES_USER = os.environ.get('POSTGRES_USER', '')
+POSTGRES_NAME = os.environ.get('POSTGRES_NAME', '')
+POSTGRES_PASSWORD = os.environ.get('POSTGRES_PASSWORD')
+POSTGRES_HOST = os.environ.get('POSTGRES_HOST')
+DJANGO_SUPERUSER_USERNAME=os.environ.get('DJANGO_SUPERUSER_USERNAME', '')
+DJANGO_SUPERUSER_EMAIL=os.environ.get('DJANGO_SUPERUSER_EMAIL', '')
+DJANGO_SUPERUSER_PASSWORD=os.environ.get('DJANGO_SUPERUSER_PASSWORD', '')
+
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'postgres', 
-        'USER': 'postgres',
-        'PASSWORD': 'postgres',
-        'HOST': 'seamless_db',
+        'NAME': POSTGRES_NAME, 
+        'USER': POSTGRES_USER,
+        'PASSWORD': POSTGRES_PASSWORD,
+        'HOST': POSTGRES_HOST,
         'PORT': 5432,
         'ATOMIC_REQUESTS': True  # Use transactions to roll back changes to database if exception produced
     }
@@ -35,6 +45,6 @@ AWS_LOCATION = "static"
 
 AWS_STATIC_LOCATION = 'static'
 STATICFILES_STORAGE = 'storages.backends.s3boto3.S3StaticStorage'
-DEFAULT_FILE_STORAGE = 'seamless.storage.MediaStorage'
+DEFAULT_FILE_STORAGE = 'config.storage.MediaStorage'
 AWS_MEDIA_LOCATION = 'media'
 AWS_QUERYSTRING_AUTH = False

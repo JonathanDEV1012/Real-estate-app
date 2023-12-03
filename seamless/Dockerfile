@@ -24,6 +24,8 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
     && mkdir /code
 COPY --from=builder /install /usr/local    
 WORKDIR /code
-ADD . /code/ 
+ADD . /code/
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
 

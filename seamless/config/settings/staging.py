@@ -9,7 +9,6 @@ from .default import *
 ENV = 'staging'
 DEBUG = True
 
-SECRET_KEY = os.environ.get('DJANGO_SECRET', '')
 CSRF_TRUSTED_ORIGINS = ["https://staging-api.seamless-studio.com", "https://*.staging-api.seamless-studio.com"]
 
 DATABASES = {
@@ -38,6 +37,6 @@ AWS_LOCATION = "static"
 
 AWS_STATIC_LOCATION = 'static'
 STATICFILES_STORAGE = 'storages.backends.s3boto3.S3StaticStorage'
-DEFAULT_FILE_STORAGE = 'seamless.storage.MediaStorage'
+DEFAULT_FILE_STORAGE = 'config.storage.MediaStorage'
 AWS_MEDIA_LOCATION = 'media'
 AWS_QUERYSTRING_AUTH = False
