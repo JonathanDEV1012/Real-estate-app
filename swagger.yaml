@@ -1,0 +1,80 @@
+openapi: 3.0.3
+info:
+  title: Swagger Seamless Studio Back End - OpenAPI 3.0
+  description: |-
+    This is a Seamless BE based on the OpenAPI 3.0 specification.
+  termsOfService: http://swagger.io/terms/
+  contact:
+    email: admin@seamless.com
+tags:
+  - name: seamless
+    description: Seamless back end
+      url: http://swagger.io
+  - name: user
+    description: User operations
+  - name: profile
+    description: Profile operations
+  - name: admin
+    description: Admin operations
+  - name: auth
+    description: Auth operations
+  - name: lead
+    description: Lead operations
+paths:
+  /api/lead/{leadId}:
+    get:
+      tags:
+        - lead
+      summary: Load the admin portal
+      description: Load the admin portal
+      operationId: getAdmin
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Invalid ID supplied
+        '404':
+          description: Pet not found
+        '422':
+          description: Validation exception
+      security:
+        - seamless_auth:
+            - write:admin
+            - read:admin
+    post:
+      tags:
+        - pet
+      summary: Add a new pet to the store
+      description: Add a new pet to the store
+      operationId: addPet
+      requestBody:
+        description: Create a new pet in the store
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pet'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/Pet'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Pet'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet'          
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/Pet'
+        '400':
+          description: Invalid input
+        '422':
+          description: Validation exception
+      security:
+        - petstore_auth:
+            - write:pets
+            - read:pets
