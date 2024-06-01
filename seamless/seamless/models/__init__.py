@@ -2,9 +2,7 @@ from .image import Image
 from .user import User
 from .plan import Plan
 from .lead import Lead
-from .payment_method import PaymentMethod
+from .profile import Profile, ProfileImages, ProfileLogins, ProfilePlan
+from .profile_api_request import APIRequestImages, ProfileAPIRequest
+from .profile_editor import ProfileEditor, ProfileEditorActivty
 from .payment import Payment
-
-from .profile import Profile, ProfilePlan, ProfileImages
-from .profile_api_request import APIRequestImages
-from .profile_editor import ProfileEditor

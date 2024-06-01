@@ -16,6 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.views.generic import TemplateView
+from rest_framework.permissions import AllowAny
+
 
 from allauth.account.views import (
   signup as account_signup,
@@ -33,6 +36,12 @@ from rest_framework_simplejwt.views import (
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('seamless.urls')),
+
+    #Swagger Docs
+    # path('swagger/', path('swagger-ui/', TemplateView.as_view(
+    #     template_name='swagger-ui.html',
+    #     extra_context={'schema_url': 'openapi-schema'}
+    # ), name='swagger-ui')),
 
     #Auth Urls
     path('accounts/signup/', account_signup, name="account_signup"),

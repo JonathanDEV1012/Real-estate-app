@@ -22,9 +22,7 @@ class ProfileAPIRequest(BaseModel):
 
 class APIRequestImages(BaseModel):
     image = models.ForeignKey(Image, on_delete=models.CASCADE)
-    user_api_request = models.ForeignKey(ProfileAPIRequest, on_delete=models.CASCADE)
+    profile_api_request = models.ForeignKey(ProfileAPIRequest, on_delete=models.CASCADE)
     downloaded = models.BooleanField()
     # Positive is True when Thumbs up. False means thumbs down
     positive_rating = models.BooleanField()
-
-
