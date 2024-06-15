@@ -19,6 +19,11 @@ from django.urls import path, include
 from seamless.views import *
 
 urlpatterns = [
+    #Stripe
+    path('payment/create-checkout-session/', create_checkout_session, name="stripe-checkout"),
+    path('payment/customer-portal', customer_portal, name="stripe-customer-portal"),
+    path('payment/webhook', webhook_received ,name="stripe-webhook"),
+
     # Lead
     path('lead/', create_lead, name="create_lead"),
     path('lead/<int:id>/', get_lead, name="get_lead_by_id"),

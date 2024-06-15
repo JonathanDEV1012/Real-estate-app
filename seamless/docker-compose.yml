@@ -9,7 +9,6 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_NAME=${POSTGRES_NAME}
       - POSTGRES_HOST=${POSTGRES_HOST}
-      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY}
     env_file:
       - ./.env
     ports:
@@ -38,6 +37,8 @@ services:
       - POSTGRES_NAME=${POSTGRES_NAME}
       - POSTGRES_HOST=${POSTGRES_HOST}
       - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY}
+      - STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY}
+      - STRIPE_PRIVATE_KEY=${STRIPE_PRIVATE_KEY}
     env_file:
       - ./.env
     depends_on:

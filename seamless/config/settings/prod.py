@@ -1,0 +1,8 @@
+from default import *
+
+ENV = 'production'
+FRONT_END_URL=''
+
+#Stripe
+STRIPE_PRIVATE_KEY = os.environ.get('STRIPE_PRIVATE_KEY', '')
+STRIPE_PUBLISHABLE_KEY = os.environ.get('STRIPE_PRIVATE_KEY', '')

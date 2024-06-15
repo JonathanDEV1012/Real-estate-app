@@ -10,6 +10,8 @@ import os
 ENV = 'dev'
 DEBUG = True
 
+FRONT_END_URL='http://localhost:3000'
+
 POSTGRES_USER = os.environ.get('POSTGRES_USER', '')
 POSTGRES_NAME = os.environ.get('POSTGRES_NAME', '')
 POSTGRES_PASSWORD = os.environ.get('POSTGRES_PASSWORD')
@@ -48,3 +50,7 @@ STATICFILES_STORAGE = 'storages.backends.s3boto3.S3StaticStorage'
 DEFAULT_FILE_STORAGE = 'config.storage.MediaStorage'
 AWS_MEDIA_LOCATION = 'media'
 AWS_QUERYSTRING_AUTH = False
+
+#Stripe
+STRIPE_PRIVATE_KEY = os.environ.get('STRIPE_PRIVATE_KEY', '')
+STRIPE_PUBLISHABLE_KEY = os.environ.get('STRIPE_PUBLISHABLE_KEY', '')

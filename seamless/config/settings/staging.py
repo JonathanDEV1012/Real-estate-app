@@ -10,6 +10,7 @@ ENV = 'staging'
 DEBUG = True
 
 CSRF_TRUSTED_ORIGINS = ["https://staging-api.seamless-studio.com", "https://*.staging-api.seamless-studio.com"]
+FRONT_END_URL=''
 
 DATABASES = {
     'default': {
@@ -40,3 +41,7 @@ STATICFILES_STORAGE = 'storages.backends.s3boto3.S3StaticStorage'
 DEFAULT_FILE_STORAGE = 'config.storage.MediaStorage'
 AWS_MEDIA_LOCATION = 'media'
 AWS_QUERYSTRING_AUTH = False
+
+#Stripe
+STRIPE_PRIVATE_KEY = os.environ.get('STRIPE_PRIVATE_KEY', '')
+STRIPE_PUBLISHABLE_KEY = os.environ.get('STRIPE_PUBLISHABLE_KEY', '')

@@ -12,6 +12,8 @@ class Profile(BaseModel):
     available_credits = models.IntegerField(default=10)
     # On Account cancel -> set offboarded details in leads for conversion tracking
     is_active = models.BooleanField(default=True)
+    stripe_customer_id = models.CharField()
+    
 
 
 # Login models to track usage
