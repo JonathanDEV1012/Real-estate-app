@@ -1,0 +1,741 @@
+openapi: 3.0.3
+info:
+  title: Swagger Seamless Studio Back End - OpenAPI 3.0
+  description: This is a Seamless BE based on the OpenAPI 3.0 specification.
+  version: '1.0'
+  termsOfService: http://swagger.io/terms/
+  contact:
+    email: admin@seamless.com
+tags:
+  - name: seamless
+    description: Seamless back end
+  - name: user
+    description: User operations
+  - name: profile
+    description: Profile operations
+  - name: admin
+    description: Admin operations
+  - name: auth
+    description: Auth operations
+  - name: lead
+    description: Lead operations
+  - name: stripe
+    description: Payment operations
+  - name: plan
+    description: Plan operations
+paths:
+  /admin/:
+    get:
+      tags:
+        - admin
+      summary: Load django admin portal
+      description: Load the admin portal
+      operationId: getAdmin
+      responses:
+        '200':
+          description: Successful operation
+        '404':
+          description: Pet not found
+  /accounts/signup/:
+    post:
+      tags:
+        - auth
+        - lead
+      summary: Sign up a user
+      description: Sign up a user
+      operationId: signUp
+      requestBody:
+        description: Create a new user. This is done after a lead has been invited and before the onboarding flow creates a Profile
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+        '404':
+          description: Lead not found
+  /accounts/login/:
+    post:
+      tags:
+        - auth
+      summary: Log in a user
+      description: log in a user
+      operationId: logIn
+      requestBody:
+        description: Log in a user
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+        '404':
+          description: User not found
+  /accounts/logout/:
+    post:
+      tags:
+        - auth
+      summary: Log out a user
+      description: log out a user
+      operationId: logOut
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+        '404':
+          description: User not found
+  /accounts/password/reset/:
+    post:
+      tags:
+        - auth
+      summary: reset a user's password
+      description: password reset. to check
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+      responses:
+        '200':
+          description: ok
+        '400':
+          description: bad request
+  /accounts/password/change/:
+    post:
+      tags:
+        - auth
+      summary: change a user's password
+      description: change password. to check.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                new_password:
+                  type: string
+                new_password_2:
+                  type: string
+      responses:
+        '200':
+          description: ok
+        '400':
+          description: bad request
+  /auth/token/:
+    post:
+      tags:
+        - auth
+      summary: get token for a user
+      description: get token for a user. To check.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                username:
+                  type: string
+      responses:
+        '200':
+          description: ok
+  /auth/token/refresh/:
+    post:
+      tags:
+        - auth
+      summary: refresh a token for a user
+      description: refresh a token for a user. To check.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                username:
+                  type: string
+                token:
+                  type: string
+      responses:
+        '200':
+          description: ok
+        '400':
+          description: bad request
+  /api/payment/create-checkout-session/:
+    post:
+      tags:
+        - stripe
+      summary: create checkout session for a user
+      responses:
+        '200':
+          description: success
+  /api/payment/customer-portal/:
+    post:
+      tags:
+        - stripe
+      summary: Load the customer portal so they can edit, update and cancel their subscription
+      responses:
+        '200':
+          description: ok
+  /api/payment/webhook/:
+    post:
+      tags:
+        - stripe
+      summary: webhook endpoint for stripe notifications
+      responses:
+        '200':
+          description: ok
+  /api/lead/:
+    post:
+      tags:
+        - lead
+      summary: create lead
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Lead'
+      responses:
+        '200':
+          description: Successful operation
+        '422':
+          description: Entity could not be processed
+  /api/lead/{leadId}/:
+    get:
+      tags:
+        - lead
+      summary: get lead by id
+      parameters:
+        - name: leadId
+          in: path
+          description: ID of lead to return
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: ok
+          $ref: '#/components/schemas/Lead'
+        '404':
+          description: lead not found
+  /api/leads/:
+    get:
+      tags:
+        - lead
+      summary: get all leads
+      responses:
+        '200':
+          description: ok
+  /api/leads/invite/:
+    post:
+      tags:
+        - lead
+      summary: invite leads to onboard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                lead_ids:
+                  type: array
+                  items:
+                    type: number
+      responses:
+        '200':
+          description: ok
+  /api/profile/{profileId}/:
+    get:
+      tags:
+        - profile
+        - user
+      summary: get profile by id
+      parameters:
+        - name: profileId
+          in: path
+          description: ID of profile to return
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: ok
+          $ref: '#/components/schemas/Profile'
+        '404':
+          description: profile not found
+  /api/profiles/:
+    get:
+      tags:
+        - lead
+      summary: get all leads
+      responses:
+        '200':
+          description: ok will return list of profiles
+  /api/profile/{profileId}/images/:
+    get:
+      tags:
+        - profile
+        - user
+      summary: get images by profile by id
+      parameters:
+        - name: profileId
+          in: path
+          description: ID of profile to return
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: ok
+          $ref: '#/components/schemas/ProfileImages'
+        '404':
+          description: profile image not found
+  /api/profile/{profileId}/images/create/:
+    post:
+      tags:
+        - profile
+        - user
+        - image
+      summary: create images by profile id
+      parameters:
+        - name: profileId
+          in: path
+          description: ID of profile to return
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                image:
+                  $ref: '#/components/schemas/ProfileImages'
+      responses:
+        '200':
+          description: ok
+          $ref: '#/components/schemas/ProfileImages'
+        '404':
+          description: profile images not found
+  /api/profile/{profileId}/images/{imageId}/:
+    delete:
+      tags:
+        - profile
+        - user
+        - image
+      summary: delete a profile image
+      parameters:
+        - name: profileId
+          in: path
+          description: ID of profile
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: imageId
+          in: path
+          description: ID of image to delete
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: ok
+        '400':
+          description: profile images could not deleted
+  /api-image/{apiImageId}/rate/:
+    post:
+      tags:
+        - image
+      summary: rate midjourney (api image)
+      parameters:
+        - name: apiImageId
+          in: path
+          description: ID of api profile image
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                rating:
+                  type: boolean
+      responses:
+        '200':
+          description: ok
+        '400':
+          description: bad request
+  /api-image/{apiImageId}/download/:
+    post:
+      tags:
+        - image
+      summary: rate midjourney (api image)
+      parameters:
+        - name: apiImageId
+          in: path
+          description: ID of api profile image
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                downloaded:
+                  type: boolean
+      responses:
+        '200':
+          description: ok
+        '400':
+          description: bad request
+  /api-image/{apiImageId}/feedback/:
+    post:
+      tags:
+        - image
+      summary: rate image feedback
+      parameters:
+        - name: apiImageId
+          in: path
+          description: ID of api profile image
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                feedback:
+                  type: string
+      responses:
+        '200':
+          description: ok
+        '400':
+          description: bad request
+  /api-image/{apiImageId}/:
+    get:
+      tags:
+        - image
+      summary: get my images
+      parameters:
+        - name: apiImageId
+          in: path
+          description: ID of api profile image
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: ok
+        '400':
+          description: bad request
+  /plan/{planId}/:
+    get:
+      tags:
+        - plan
+      summary: get a plan by id
+      parameters:
+        - name: planId
+          in: path
+          description: plan id
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: ok
+        '400':
+          description: bad request
+  /plans/:
+    get:
+      tags:
+        - plan
+      summary: get all plans
+      responses:
+        '200':
+          description: ok
+        '400':
+          description: bad request
+  /profile/{profileId}/plan/:
+    get:
+      tags:
+        - plan
+        - profile
+      summary: get plan by profile id
+      parameters:
+        - name: profileId
+          in: path
+          description: profile id
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: ok
+        '400':
+          description: bad request
+components:
+  schemas:
+    Lead:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 100000
+        email:
+          type: string
+          example: test@admin.com
+        name:
+          type: string
+        industry:
+          type: string
+        country:
+          type: string
+        company:
+          type: string
+        invited:
+          type: boolean
+        invited_at:
+          type: string
+          format: date
+        onboarded:
+          type: boolean
+        onboarded_at:
+          type: string
+          format: date
+        offboarded:
+          type: boolean
+        offboarded_at:
+          type: string
+          format: date
+        offboarded_reason:
+          type: string
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 10000
+        username:
+          type: string
+        first_name:
+          type: string
+        last_name:
+          type: string
+        email:
+          type: string
+        is_staff:
+          type: boolean
+        is_active:
+          type: boolean
+        date_joined:
+          type: string
+          format: date
+    Image:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        image:
+          type: string
+        is_public:
+          type: boolean
+        rated_good:
+          type: boolean
+        feedback_description:
+          type: string
+    ProfileImages:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        profile:
+          $ref: '#/components/schemas/Profile'
+        image:
+          $ref: '#/components/schemas/Image'
+        active:
+          type: boolean
+        uploaded_at:
+          type: string
+          format: date
+    Profile:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        user:
+          $ref: '#/components/schemas/User'
+        lead:
+          $ref: '#/components/schemas/Lead'
+        is_active:
+          type: boolean
+        stripe_customer_id:
+          type: string
+        available_credits:
+          type: integer
+          format: int64
+        uploaded_images:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProfileImages'
+    Team:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        team_name:
+          type: string
+        organisation_name:
+          type: string
+        team_admin:
+          $ref: '#/components/schemas/Profile'
+        uploaded_images:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProfileImages'
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/TeamProfile'
+    TeamProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        team:
+          $ref: '#/components/schemas/Team'
+        is_active:
+          type: boolean
+        added_at:
+          type: string
+          format: date
+        removed_at:
+          type: string
+          format: date
+    ProfileLogins:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        profile:
+          $ref: '#/components/schemas/Profile'
+        browser:
+          type: string
+        device:
+          type: string
+    Plan:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        description:
+          type: string
+        monthly_price:
+          type: number
+          example: 49.99
+        annual_price:
+          type: number
+          example: 1152
+        annual_discount_rate:
+          type: number
+          example: 15.28
+        is_active:
+          type: boolean
+        features:
+          type: array
+          items:
+            type: string
+    ProfileAPIRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        profile:
+          $ref: '#/components/schemas/Profile'
+        prompt:
+          type: string
+        type:
+          type: string
+          enum:
+            - generate
+            - remix
+            - vary
+            - upscale
+        credit_cost:
+          type: number
+        generation_feedback:
+          type: string
+    APIRequestImages:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        profile_api_request:
+          $ref: '#/components/schemas/Profile'
+        image:
+          $ref: '#/components/schemas/Image'
+        downloaded:
+          type: boolean
+        positive_rating:
+          type: boolean

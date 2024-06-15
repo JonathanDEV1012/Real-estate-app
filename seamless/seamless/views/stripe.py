@@ -1,6 +1,6 @@
 import stripe
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.response import Response
 from rest_framework import status
 from django.conf import settings
@@ -63,6 +63,7 @@ def customer_portal(request):
 
 @api_view(['POST'])
 @csrf_exempt
+@permission_classes([AllowAny])
 def webhook_received(request):
     # Replace this endpoint secret with your endpoint's unique secret
     # If you are testing with the CLI, find the secret by running 'stripe listen'
@@ -84,25 +85,29 @@ def webhook_received(request):
         event_type = event['type']
     else:
         data = request_data['data']
-        event_type = request_data['type']
-    data_object = data['object']
-    print(data_object)
+        data_object = data['object']
+        print(data_object)
 
-    print('event ' + event_type)
-
-    if event_type == 'checkout.session.completed':
-        print('🔔 Payment succeeded!')
-    elif event_type == 'customer.subscription.trial_will_end':
-        print('Subscription trial will end')
-    elif event_type == 'customer.subscription.created':
-        print('Subscription created %s', event.id)
-    elif event_type == 'customer.subscription.updated':
-        print('Subscription created %s', event.id)
-    elif event_type == 'customer.subscription.deleted':
-        # handle subscription canceled automatically based
-        # upon your subscription settings. Or if the user cancels it.
-        print('Subscription canceled: %s', event.id)
-    else:
-        return Response({'error': 'unhandled webhook Event'}, status=status.HTTP_400_BAD_REQUEST)
+        if event_type == 'checkout.session.completed':
+            print('🔔 Payment succeeded!')
+            session = event['data']['object']
+        elif event_type == 'customer.subscription.trial_will_end':
+            session = event['data']['object']
+            print('Subscription trial will end')
+        elif event_type == 'customer.subscription.created':
+            session = event['data']['object']
+            print('Subscription created %s', event.id)
+        elif event_type == 'customer.subscription.updated':
+            session = event['data']['object']
+            print('Subscription created %s', event.id)
+        elif event_type == 'customer.subscription.deleted':
+            # handle subscription canceled automatically based
+            # upon your subscription settings. Or if the user cancels it.
+            print('Subscription canceled: %s', event.id)
+            session = event['data']['object']
+        elif event['type'] == 'customer.created':
+            customer = event['data']['object']
+        else:
+            return Response({'error': 'unhandled webhook Event'}, status=status.HTTP_400_BAD_REQUEST)
 
     return Response({"success": "success"}, status=status.HTTP_200_OK)

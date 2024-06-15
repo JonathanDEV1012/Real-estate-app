@@ -33,22 +33,25 @@ def get_lead(request, id):
     return Response(LeadSerializer(lead).data, status=status.HTTP_200_OK)
 
 
-#TO DO: Plug In SendGrid
+#TO DO: Plug In MailChimp
 @api_view(['POST'])
 @permission_classes([IsAuthenticated, IsAdminUser])
-def invite_leads(request, lead_ids):
-    leads = get_list_or_404(Lead, id__in=lead_ids)
-    invite_lead_to_onboard(leads)
-    leads.refresh_from_db()
-    
-    paginator = PageNumberPagination()
-    paginator.page_size = settings.PAGE_SIZE
-    result_page = paginator.paginate_queryset(leads, request)
-    serializer = LeadSerializer(result_page, many=True)
-    if serializer.data:
-      return paginator.get_paginated_response(serializer.data)
-    else:
-       return paginator.get_paginated_response(serializer.error)
+def invite_leads(request):
+    lead_ids = request.body.get('lead_ids', None)
+    if lead_ids:
+      leads = get_list_or_404(Lead, id__in=lead_ids)
+      invite_lead_to_onboard(leads)
+      leads.refresh_from_db()
+      
+      paginator = PageNumberPagination()
+      paginator.page_size = settings.PAGE_SIZE
+      result_page = paginator.paginate_queryset(leads, request)
+      serializer = LeadSerializer(result_page, many=True)
+      if serializer.data:
+        return paginator.get_paginated_response(serializer.data)
+      else:
+        return paginator.get_paginated_response(serializer.error)
+    return Response(status=status.HTTP_400_BAD_REQUEST)
 
 
 @api_view(['POST'])

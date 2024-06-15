@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount.providers.google',
     'corsheaders',
     'storages',
+    'swagger_ui',
     'seamless',
 ]
 

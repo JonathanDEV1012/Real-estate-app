@@ -18,6 +18,8 @@ from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import TemplateView
 from rest_framework.permissions import AllowAny
+from rest_framework.schemas import get_schema_view
+from rest_framework import renderers
 
 
 from allauth.account.views import (
@@ -33,15 +35,17 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 
+import yaml
+from django.http import JsonResponse
+
+def swagger_json(request):
+    with open('swagger.yaml', 'r') as file:
+        yaml_content = yaml.safe_load(file)
+    return JsonResponse(yaml_content)
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('seamless.urls')),
-
-    #Swagger Docs
-    # path('swagger/', path('swagger-ui/', TemplateView.as_view(
-    #     template_name='swagger-ui.html',
-    #     extra_context={'schema_url': 'openapi-schema'}
-    # ), name='swagger-ui')),
 
     #Auth Urls
     path('accounts/signup/', account_signup, name="account_signup"),
@@ -56,4 +60,7 @@ urlpatterns = [
     # JWT Tokens - Default only sends user_id - may need to customise to send user
     path('auth/token/', TokenObtainPairView.as_view(), name='token_obtain'),
     path('auth/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+
+    #Docs
+    path('docs/', swagger_json, name='swagger-json'),
 ]

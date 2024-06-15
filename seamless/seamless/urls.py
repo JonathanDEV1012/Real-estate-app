@@ -21,30 +21,28 @@ from seamless.views import *
 urlpatterns = [
     #Stripe
     path('payment/create-checkout-session/', create_checkout_session, name="stripe-checkout"),
-    path('payment/customer-portal', customer_portal, name="stripe-customer-portal"),
-    path('payment/webhook', webhook_received ,name="stripe-webhook"),
+    path('payment/customer-portal/', customer_portal, name="stripe-customer-portal"),
+    path('payment/webhook/', webhook_received ,name="stripe-webhook"),
 
     # Lead
     path('lead/', create_lead, name="create_lead"),
     path('lead/<int:id>/', get_lead, name="get_lead_by_id"),
     path('leads/', get_leads, name="get_all_leads"),
-    path('leads/invite', invite_leads , name="invite_leads"),
+    path('leads/invite/', invite_leads , name="invite_leads"),
 
     #Profile
     path('profile/<int:id>/', get_profile, name="get_profile"),
     path('profiles/', get_profiles, name="get_all_profiles"),
 
     path('profile/<int:id>/images/', get_profile_images, name="get_profile_images"),
-    path('profile/<int:id>/images/create', create_profile_image, name="create_profile_images"),
+    path('profile/<int:id>/images/create/', create_profile_image, name="create_profile_images"),
     path('profile/<int:id>/image/<int:image_id>/', delete_profile_image, name="delete_profile_image"),
     
     # API Request Images
     path('api-image/<int:id>/rate/', rate_image, name="rate_api_image"),
     path('api-image/<int:id>/download/', download_image, name="download_api_image"),
     path('api-image/<int:id>/', get_my_api_images, name="my_api_images"),
-
-    #Profile API Request
-    path('profile-api/<int:id>/feedback/', save_generation_feedback, name="feedback_api_image"),
+    path('api-image/<int:id>/feedback/', save_generation_feedback, name="feedback_api_image"),
 
     #Plan
     path('plan/<int:id>/', get_plan, name="get_plan"),
