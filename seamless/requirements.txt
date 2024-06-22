@@ -13,5 +13,4 @@ email-validator==2.1.0.post1
 stripe==9.11.0
 pyyaml==6.0.1
 django-swagger-ui==0.1.11
-mailchimp-marketing==3.0.80
 mailchimp-transactional==1.0.56
