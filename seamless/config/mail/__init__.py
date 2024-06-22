@@ -1,0 +1,2 @@
+from test import mailchimp_transactional_ping_view
+from transactional_view import mailchimp_transactional_view

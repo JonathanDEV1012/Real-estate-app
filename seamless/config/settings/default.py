@@ -53,6 +53,8 @@ INSTALLED_APPS = [
     'allauth.socialaccount',
     'allauth.socialaccount.providers.apple', 
     'allauth.socialaccount.providers.google',
+    'marketing.apps.MarketingConfig',
+    'transactional.apps.TransactionalConfig',
     'corsheaders',
     'storages',
     'swagger_ui',

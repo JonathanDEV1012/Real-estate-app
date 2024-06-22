@@ -37,6 +37,7 @@ from rest_framework_simplejwt.views import (
 
 import yaml
 from django.http import JsonResponse
+from .views import send_view
 
 def swagger_json(request):
     with open('swagger.yaml', 'r') as file:
@@ -63,4 +64,7 @@ urlpatterns = [
 
     #Docs
     path('docs/', swagger_json, name='swagger-json'),
+
+    #Transactional emails
+    path('transactional/', send_view, name='mailchimp-send')
 ]
