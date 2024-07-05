@@ -1,14 +1,40 @@
 
+def get_email_content(template, user_email):
+    if template == 'password_reset':
+        return {
+                'from_email': 'hello@seamless-studio.com',
+                'from_name': 'Seamless Support',
+                'subject': 'Reset your password',
+                'to': [
+                    {
+                        'email': f'{user_email}',
+                        'type': 'to'
+                    },
+                ]
+            }
+    else:
+        return {
+            'from_email': 'hello@seamless-studio.com',
+            'from_name': 'Seamless Support',
+            'subject': 'Account details successfully updated',
+            'to': [
+                {
+                    'email': f'{user_email}',
+                    'type': 'to'
+                },
+            ]
+        }
 
-def reset_password(user_email, url):
-  return {
-        'from_email': 'support@seamless-studio.com',
-        'subject': 'Reset your password',
-        'text': 'Click on the link to reset your password',
-        'to': [
+
+
+def get_email_template_content(template, user):
+    # Build password reset url with django library
+    if template == 'password_reset':
+        return [
             {
-                'email': f'{user_email}',
-                'type': 'to'
-            },
-        ]
-    }
+                'full_name': user.lead.name
+            },{
+                'url': ''
+            }]
+    else:
+        [{'full_name': user.lead.name}]

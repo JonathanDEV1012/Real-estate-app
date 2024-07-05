@@ -37,12 +37,13 @@ from rest_framework_simplejwt.views import (
 
 import yaml
 from django.http import JsonResponse
-from .views import send_view
+from .views import mail
 
-def swagger_json(request):
-    with open('swagger.yaml', 'r') as file:
-        yaml_content = yaml.safe_load(file)
-    return JsonResponse(yaml_content)
+# def swagger_json(request):
+#     with open('../swagger.yaml', 'r') as file:
+#         print(file)
+#         yaml_content = yaml.safe_load(file)
+#     return JsonResponse(yaml_content)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -63,8 +64,8 @@ urlpatterns = [
     path('auth/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 
     #Docs
-    path('docs/', swagger_json, name='swagger-json'),
+    # path('docs/', swagger_json, name='swagger-json'),
 
-    #Transactional emails
-    path('transactional/', send_view, name='mailchimp-send')
+    #Email testing
+    path('transactional/', mail.send_view, name='mailchimp-send')
 ]

@@ -12,5 +12,6 @@ Pillow==10.3.0
 email-validator==2.1.0.post1
 stripe==9.11.0
 pyyaml==6.0.1
-django-swagger-ui==0.1.11
+uritemplate==4.1.1
+inflection==0.5.1
 mailchimp-transactional==1.0.56
