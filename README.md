@@ -14,3 +14,7 @@ docker-compose to run the project.
 ```
 docker-compose up
 ```
+
+
+# Generate Schema
+./manage.py generateschema --file openapi-schema.ymls
