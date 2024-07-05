@@ -1,6 +1,6 @@
 from django.http import JsonResponse
 from mailchimp_transactional.api_client import ApiClientError
-from client import mailchimp_client
+from .client import mailchimp_client
 from .mail_content import get_email_content, get_email_template_content
 # https://mailchimp.com/developer/transactional/api/messages/send-using-message-template/
 
