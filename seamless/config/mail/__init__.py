@@ -1,1 +1,0 @@
-from transactional_view import mailchimp_transactional_view
