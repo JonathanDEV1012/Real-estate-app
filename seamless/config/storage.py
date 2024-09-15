@@ -3,9 +3,11 @@ from storages.backends.s3boto3 import S3Boto3Storage
 
 import boto3
 
-BOTO_CLIENT = boto3.client('s3', aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
-            aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY            
-            )
+BOTO_CLIENT = boto3.client(
+    's3',
+    aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
+    aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
+)
 
 
 class MediaStorage(S3Boto3Storage):

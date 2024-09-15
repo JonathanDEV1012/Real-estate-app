@@ -52,4 +52,7 @@ urlpatterns = [
     path('profile/<int:id>/plan/', get_active_plan_by_profile, name="get_active_plan_by_profile"),
     path('profile/<int:id>/plan/<int:plan_id>/signup/', signup_plan, name="signup_plan_by_profile"),
     path('profile/<int:id>/plan/cancel/', cancel_plan, name="cancel_plan_by_profile"),
+
+    #Prompts
+    path('prompts', get_prompts, name="get_prompts"),
 ]
