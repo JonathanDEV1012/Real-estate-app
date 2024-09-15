@@ -173,3 +173,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Page Size
 PAGE_SIZE = 50
+
+# Midjourney
+MIDJOURNEY_SERVER_ID = os.environ.get('DISCORD_SERVER_ID', '')
+MIDJOURNEY_CHANNEL_ID = os.environ.get('DISCORD_CHANNEL_ID', '')
+MIDJOURNEY_TOKEN_ID = os.environ.get('DISCORD_TOKEN_ID', '')

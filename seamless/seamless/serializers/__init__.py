@@ -4,3 +4,4 @@ from .profile import ProfileSerializer, ProfileAnalyticsSerializer, ProfileImage
 from .plan import PlanSerializer
 from .profile_plan import ProfilePlanSerializer, ProfilePlanSignupSerializer
 from .profile_api_request import ProfileAPIRequestSerializer, APIRequestImageSerializer
+from .prompt import PromptSerializer

@@ -9,6 +9,32 @@ from django.shortcuts import get_object_or_404
 
 from seamless.models import ProfileAPIRequest, APIRequestImages, Profile
 from seamless.serializers import APIRequestImageSerializer, ProfileAPIRequestSerializer
+from seamless.utils.midjourney import interactions_post
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated,])
+def generate_image(request):
+    data = request.body
+    prompt = data.get('prompt', None)
+    type = data.get('type', None)
+    if not prompt or not type:
+       return Response(status=status.HTTP_400_BAD_REQUEST)
+    try:
+      profile = Profile.objects.get(user=request.user)
+      generate_image_request_success = interactions_post(prompt)
+      if not generate_image_request_success:
+         return Response(status=status.HTTP_400_BAD_REQUEST)
+      
+      profile_request = ProfileAPIRequest.objects.create(
+         profile=profile,
+         prompt=prompt,
+         type=type,
+         credit_cost=1.00
+      )
+      
+      return Response(ProfileAPIRequestSerializer(profile_request).data, status=status.HTTP_200_OK)
+    except:
+       return Response(status=status.HTTP_400_BAD_REQUEST)
 
 
 @api_view(['POST'])

@@ -17,6 +17,8 @@ class ProfileAPIRequest(BaseModel):
     type = models.TextField(choices=REQUEST_TYPE_CHOICES)
     credit_cost = models.DecimalField(decimal_places=2, max_digits=10)
     generation_feedback = models.CharField(max_length=500)
+    # Link message to request
+    message_id = models.CharField(max_length=500)
 
 
 
