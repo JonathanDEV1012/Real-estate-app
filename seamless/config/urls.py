@@ -17,18 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import TemplateView
-from rest_framework.permissions import AllowAny
 from rest_framework.schemas import get_schema_view
 from rest_framework import renderers
 
 
-from allauth.account.views import (
-  signup as account_signup,
-  login, 
-  logout, 
-  password_change,
-  password_reset, 
-)
 
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
@@ -37,7 +29,7 @@ from rest_framework_simplejwt.views import (
 
 import yaml
 from django.http import JsonResponse
-from .views import mail
+from .views import SignInView, send_view, SignUpView, PasswordResetView, PasswordResetConfirmView, LogoutView
 
 # def swagger_json(request):
 #     with open('../swagger.yaml', 'r') as file:
@@ -50,22 +42,18 @@ urlpatterns = [
     path('api/', include('seamless.urls')),
 
     #Auth Urls
-    path('accounts/signup/', account_signup, name="account_signup"),
-    path('accounts/login/', login, name="account_login"),
-    path('accounts/logout/', logout, name="account_logout"),
-    path('accounts/password/reset/', password_reset, name="password_reset"),
-    path('accounts/password/change/', password_change, name="password_change"),
+    path('auth/signup/', SignUpView.as_view(), name="signup"),
+    path('auth/login/', SignInView.as_view(), name="login"),
+    path('auth/logout/', LogoutView.as_view(), name="logout"),
+    path('auth/password-reset/', PasswordResetView.as_view(), name="password_reset"),
+    path('auth/confirm-password-reset/<uidb64>/<token>', PasswordResetConfirmView.as_view(), name="password_change"),
 
     #Social Logins
-    path('accounts/', include('allauth.socialaccount.urls')),
-
-    # JWT Tokens - Default only sends user_id - may need to customise to send user
-    path('auth/token/', TokenObtainPairView.as_view(), name='token_obtain'),
-    path('auth/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    # path('accounts/', include('allauth.socialaccount.urls')),
 
     #Docs
     # path('docs/', swagger_json, name='swagger-json'),
 
     #Email testing
-    path('transactional/', mail.send_view, name='mailchimp-send')
+    path('transactional/', send_view, name='mailchimp-send')
 ]

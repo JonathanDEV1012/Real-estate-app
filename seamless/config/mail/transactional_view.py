@@ -12,10 +12,10 @@ def get_email_template(template):
         return 'Your Seamless Studio Account Details Have Been Updated'
 
 
-def mailchimp_transactional_view(user, template):
+def mailchimp_transactional_view(template, user, url):
     mailchimp_template = get_email_template(template)
     mail_content = get_email_content(template, user.lead.email)
-    mailchimp_template_content = get_email_template_content()
+    mailchimp_template_content = get_email_template_content(template, user, url)
     try:
         response = mailchimp_client.messages.send_template({
             "template_name": mailchimp_template,

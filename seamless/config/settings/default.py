@@ -45,7 +45,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'rest_framework.authtoken',
-    'rest_framework_simplejwt',
     'dj_rest_auth',
     'dj_rest_auth.registration',
     'allauth',
@@ -74,28 +73,18 @@ ROOT_URLCONF = 'config.urls'
 
 AUTH_USER_MODEL = 'seamless.User'
 
-REST_USE_JWT = True
-
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
     ),
     'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'rest_framework.authentication.TokenAuthentication',
     ),
 }
 
 DJANGO_REST_AUTH_SERIALIZERS = {
     'LOGIN_SERIALIZER': 'dj_rest_auth.serializers.LoginSerializer',
     'TOKEN_SERIALIZER': 'dj_rest_auth.serializers.TokenSerializer',
-}
-
-
-SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=5),
-    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
-    "ALGORITHM": "HS256",
-    "SIGNING_KEY": SECRET_KEY,
 }
 
 AUTHENTICATION_BACKENDS = [
@@ -178,3 +167,44 @@ PAGE_SIZE = 50
 MIDJOURNEY_SERVER_ID = os.environ.get('DISCORD_SERVER_ID', '')
 MIDJOURNEY_CHANNEL_ID = os.environ.get('DISCORD_CHANNEL_ID', '')
 MIDJOURNEY_TOKEN_ID = os.environ.get('DISCORD_TOKEN_ID', '')
+
+SOCIALACCOUNT_PROVIDERS = {
+  'ACCOUNT_AUTHENTICATION_METHOD': "email",
+  'ACCOUNT_EMAIL_REQUIRED': True,
+  "google": {
+        "APPS": [
+            {
+                "client_id": os.environ.get('GOOGLE_CLIENT_ID', ''),
+                "secret": os.environ.get('GOOGLE_CLIENT_SECRET', ''),
+                "key": ""
+            },
+        ],
+        # These are provider-specific settings that can only be
+        # listed here:
+        "SCOPE": [
+            "profile",
+            "email",
+        ],
+        "AUTH_PARAMS": {
+            "access_type": "online",
+        },
+    },
+#   "apple": {
+#         "APPS": [{
+#             "client_id":  os.environ.get('APPLE_SERVICE_ID', ''),
+
+#             # The Key ID (visible in the "View Key Details" page).
+#             "secret": os.environ.get('APPLE_KEY_ID', ''),
+
+#              # Member ID/App ID Prefix -- you can find it below your name
+#              # at the top right corner of the page, or it’s your App ID
+#              # Prefix in your App ID.
+#             "key": os.environ.get('APPLE_APP_ID', ''),
+
+#             "settings": {
+#                 # The certificate you downloaded when generating the key.
+#                 "certificate_key": os.environ.get('APPLE_CERTIFICATE', '')
+#             }
+#         }]
+#     }
+}

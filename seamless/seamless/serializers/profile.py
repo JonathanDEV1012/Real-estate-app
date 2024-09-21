@@ -5,9 +5,11 @@ from seamless.models import (
 )
 from .lead import LeadSerializer
 from .image import ImageSerializer
+from .user import UserSerializer
 
 class ProfileSerializer(serializers.Serializer):
     lead = LeadSerializer()
+    user = UserSerializer()
     initial_credits = serializers.IntegerField(read_only=True)
     is_active = serializers.BooleanField()
    
