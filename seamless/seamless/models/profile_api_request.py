@@ -18,13 +18,13 @@ class ProfileAPIRequest(BaseModel):
     credit_cost = models.DecimalField(decimal_places=2, max_digits=10)
     generation_feedback = models.CharField(max_length=500)
     # Link message to request
-    message_id = models.CharField(max_length=500)
+    message_id = models.CharField(max_length=500, null=True)
 
 
 
 class APIRequestImages(BaseModel):
     image = models.ForeignKey(Image, on_delete=models.CASCADE)
     profile_api_request = models.ForeignKey(ProfileAPIRequest, on_delete=models.CASCADE)
-    downloaded = models.BooleanField()
+    downloaded = models.BooleanField(default=False)
     # Positive is True when Thumbs up. False means thumbs down
-    positive_rating = models.BooleanField()
+    positive_rating = models.BooleanField(default=False)

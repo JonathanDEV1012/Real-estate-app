@@ -2,9 +2,9 @@ from rest_framework import serializers
 from seamless.models import Prompt
 
 class PromptSerializer(serializers.Serializer):
-    style = serializers.TextField()
-    object = serializers.TextField()
-    prompt = serializers.TextField()
+    style = serializers.CharField(max_length=500)
+    object = serializers.CharField(max_length=500)
+    prompt = serializers.CharField(max_length=500)
     is_active = serializers.BooleanField()
     is_test = serializers.BooleanField()
     order = serializers.IntegerField()

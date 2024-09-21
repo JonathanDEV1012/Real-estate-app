@@ -27,7 +27,7 @@ def get_email_content(template, user_email):
 
 
 
-def get_email_template_content(template, user):
+def get_email_template_content(template, user, url):
     # Build password reset url with django library
     if template == 'password_reset':
         return [
