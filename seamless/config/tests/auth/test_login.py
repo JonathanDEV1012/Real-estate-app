@@ -7,9 +7,9 @@ from django.urls import reverse
 class LoginTest(TestCase):
     def setUp(self):
         # Create a user for testing
-        self.username = '"new_user"'
+        self.username = 'new_user'
         self.password = 'securepassword123'
-        self.email = '"new_user@example.com"'
+        self.email = 'new_user@example.com'
       
         # Create the user in the database
         self.user = User.objects.create_user(
