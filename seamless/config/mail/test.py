@@ -1,4 +1,4 @@
-from client import mailchimp_client
+from .client import mailchimp_client
 from mailchimp_transactional.api_client import ApiClientError
 from django.http import JsonResponse
 

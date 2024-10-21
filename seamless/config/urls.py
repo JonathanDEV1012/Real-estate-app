@@ -22,10 +22,10 @@ from rest_framework import renderers
 
 
 
-from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
-    TokenRefreshView,
-)
+# from rest_framework_simplejwt.views import (
+#     TokenObtainPairView,
+#     TokenRefreshView,
+# )
 
 import yaml
 from django.http import JsonResponse
