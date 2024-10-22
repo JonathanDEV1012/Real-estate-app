@@ -3,7 +3,8 @@ from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from rest_framework.response import Response
 from rest_framework.pagination import PageNumberPagination
 from rest_framework import status
-
+import logging
+from seamless.utils.s3 import upload_to_s3
 from django.conf import settings
 from django.shortcuts import get_object_or_404
 
@@ -14,6 +15,7 @@ from seamless.serializers import (
   ProfileImageSerializer
 )
 
+logger = logging.getLogger(__name__)
 
 @api_view(['GET'])
 @permission_classes([IsAuthenticated, IsAdminUser])
@@ -63,12 +65,17 @@ def get_profile_images(request, id):
 def create_profile_image(request, id):
     profile = get_object_or_404(Profile, pk=id)
     if 'image' in request.FILES:
-        image = request.FILES['image']
+        image_url = request.FILES['image']
         try:
-            name = image.name
+            file_content = image_url.read()
+            file_name = image_url.name.split('.')[0]
+            file_extension = image_url.name.split('.')[-1]
+
+            s3_url = upload_to_s3(file_content, file_name, file_extension)
+            name = image_url.name
             img = Image.objects.create(
               name=name,
-              image=image,
+              url=s3_url,                        #remove image=image, no field name 'image' in Image Model
             )
 
             profile_image = ProfileImages.objects.create(
@@ -76,8 +83,11 @@ def create_profile_image(request, id):
               image=img,
             )
             return Response(ProfileImageSerializer(profile_image).data, status=status.HTTP_200_OK)
-        except:
+        except Exception as e:
+            logger.error(f"Error creating profile image: {e}")
             return Response({"error": "Cannot create profile image"}, status=status.HTTP_400_BAD_REQUEST)
+    else:
+        return Response({"error": "No image provided"}, status=status.HTTP_400_BAD_REQUEST)    
         
 
 
@@ -89,11 +99,12 @@ def delete_profile_image(request, id, image_id):
     if profile.user != request.user:
        return Response(status=status.HTTP_401_UNAUTHORIZED)
     
-    image = get_object_or_404(Image, image_id)
+    image = get_object_or_404(Image, pk=image_id)
     try:
       profile_image = ProfileImages.objects.get(profile=profile, image=image)
       profile_image.active = False
       profile_image.save()
-      return Response(status=status.HTTP_204_NO_CONTENT)
-    except:
+      return Response({"message":"Profile Image is deleted successfully"}, status=status.HTTP_204_NO_CONTENT)
+    except Exception as e:
+       logger.error(f"Error creating profile image: {e}")
        return Response({"error": "Cannot delete profile image"}, status=status.HTTP_400_BAD_REQUEST)

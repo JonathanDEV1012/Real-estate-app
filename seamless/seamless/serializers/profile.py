@@ -9,13 +9,13 @@ from .user import UserSerializer
 
 class ProfileSerializer(serializers.Serializer):
     lead = LeadSerializer()
-    user = UserSerializer()
-    initial_credits = serializers.IntegerField(read_only=True)
+    user = UserSerializer()                              #remove initial_credits from here
     is_active = serializers.BooleanField()
    
     class Meta:
         model = Profile
-        fields= ['lead', 'intial_credits', 'is_active']
+        fields= ['lead','is_active']                      #remove initial_credits from here
+    is_active = serializers.BooleanField()
 
 
 
@@ -30,13 +30,13 @@ class ProfileAnalyticsSerializer(serializers.Serializer):
         fields= '__all__'
     
     def get_num_images(self, obj):
-        return len(ProfileImages.filter(profile=obj))
+        return len(ProfileImages.objects.filter(profile=obj))   
     
-    def get_num_login(self, obj):
-        return len(ProfileLogins.filter(profile=obj))
+    def get_num_logins(self, obj):
+        return len(ProfileLogins.objects.filter(profile=obj))
 
     def get_has_active_plan(self, obj):
-        plan = ProfilePlan.filter(profile=obj, is_active=True)
+        plan = ProfilePlan.objects.filter(profile=obj, is_active=True)
         if plan.exists():
             return True
         return False
