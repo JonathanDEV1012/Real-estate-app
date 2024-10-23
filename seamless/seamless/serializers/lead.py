@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from seamless.models import Lead
 
-class LeadSerializer(serializers.Serializer):
+class LeadSerializer(serializers.ModelSerializer):
     email = serializers.EmailField()
     name = serializers.CharField(max_length=100)
     industry = serializers.CharField(max_length=100)
@@ -12,9 +12,12 @@ class LeadSerializer(serializers.Serializer):
 
     class Meta:
         model = Lead
-        fields= ['id', 'name', 'title', 'industry', 'country', 'company', 'invited']
+        fields= ['email', 'name', 'title', 'industry', 'country', 'company', 'invited']
 
-
+    def create(self, validated_data):
+        lead = Lead.objects.create(**validated_data)
+        return lead
+    
 
 
 class LeadAnalyticsSerializer(serializers.Serializer):

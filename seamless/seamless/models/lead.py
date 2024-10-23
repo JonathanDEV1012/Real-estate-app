@@ -15,3 +15,4 @@ class Lead(BaseModel):
     offboarded = models.BooleanField(default=False)
     offboarded_reason = models.TextField(max_length=200)
     offboarded_at = models.DateField(null=True, blank=True)
+    
