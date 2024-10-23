@@ -6,7 +6,7 @@ class ProfileAdmin(admin.ModelAdmin):
     list_display = ('user', 'lead', 'is_active')
     list_filter = ('is_active',)
     fields = [
-      'user', 'lead', 'initial_credits',
+      'user', 'lead'            #removed initial_credits from fields
     ]
 
 

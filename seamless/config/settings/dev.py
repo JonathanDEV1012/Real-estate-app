@@ -19,10 +19,21 @@ POSTGRES_HOST = os.environ.get('POSTGRES_HOST')
 DJANGO_SUPERUSER_USERNAME=os.environ.get('DJANGO_SUPERUSER_USERNAME', '')
 DJANGO_SUPERUSER_EMAIL=os.environ.get('DJANGO_SUPERUSER_EMAIL', '')
 DJANGO_SUPERUSER_PASSWORD=os.environ.get('DJANGO_SUPERUSER_PASSWORD', '')
+DJANGO_SECRET_KEY=os.environ.get('DJANGO_SECRET_KEY', '')
+
 
 
 DATABASES = {
-    'default': {
+    # 'default': {
+    #     'ENGINE': 'django.db.backends.postgresql',
+    #     'NAME': "seamless_db", 
+    #     'USER': "postgres",
+    #     'PASSWORD': "1234",
+    #     'HOST': "localhost",
+    #     'PORT': 5432,
+    #     'ATOMIC_REQUESTS': True  # Use transactions to roll back changes to database if exception produced
+    # },
+     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': POSTGRES_NAME, 
         'USER': POSTGRES_USER,
@@ -58,3 +69,9 @@ STRIPE_WEBHOOK_KEY = os.environ.get('STRIPE_WEBHOOK_KEY', '')
 
 #MailChimp
 MAILCHIMP_TRANSACTIONAL_API_KEY = os.environ.get('MAILCHIMP_TRANSACTIONAL_API_KEY', '')
+
+# from decouple import config
+
+# MAILCHIMP_TRANSACTIONAL_API_KEY = config('MAILCHIMP_TRANSACTIONAL_API_KEY', '')
+# DJANGO_SECRET_KEY=config('DJANGO_SECRET_KEY', '')
+# SECRET_KEY = config('DJANGO_SECRET_KEY', '')

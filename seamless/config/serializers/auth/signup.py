@@ -6,7 +6,7 @@ class SignUpSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ['username', 'email', 'password']
+        fields = ['username', 'email', 'password', 'is_staff']
 
     def create(self, validated_data):
         # lead = Lead.objects.filter(email=validated_data['email'])
@@ -16,7 +16,8 @@ class SignUpSerializer(serializers.ModelSerializer):
         user = User.objects.create_user(
             username=validated_data['username'],
             email=validated_data['email'],
-            password=validated_data['password']
+            password=validated_data['password'],
+            is_staff=validated_data['is_staff']
         )
         
         profile = Profile.objects.create(user=user)
