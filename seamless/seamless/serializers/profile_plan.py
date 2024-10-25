@@ -42,10 +42,25 @@ class ProfilePlanSignupSerializer(serializers.Serializer):
             'next_payment_at'
         ]
     
-    def get_profile(self, obj):
+    def get_profile(self, obj):           #return fields that are JSON-serializable,the ID or name of the Profile
         profile = self.context.get("profile")
-        return profile
+        return profile.id if profile else None
     
-    def get_plan(self, obj):
+    def get_plan(self, obj):              #return fields that are JSON-serializable,the ID or name of the Plan 
         plan = self.context.get("plan")
-        return plan
+        return plan.id if plan else None
+      
+    def create(self, validated_data):                               
+        # Retrieve the profile and plan from the context
+        profile = self.context.get("profile")
+        plan = self.context.get("plan")
+        
+        return ProfilePlan.objects.create(                  #ProfilePlan instance is created with the provided data and returned.
+            profile=profile,
+            plan=plan,
+            payment_terms=validated_data['payment_terms'],
+            start_at=validated_data['start_at'],
+            renewal_at=validated_data['renewal_at'],
+            is_active=validated_data['is_active'],
+            next_payment_at=validated_data['next_payment_at']
+        )
