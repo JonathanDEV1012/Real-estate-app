@@ -23,10 +23,7 @@ def send_email_to_lead(lead, email_type):
             print('we are sending the email')
             return True
     except EmailSyntaxError:
-        print('email' + email + 'is not syntacitically correct email')
-        return False
-    except EmailSyntaxError:
-        print('email' + email + 'cannot be delivered')
+        print('email' + email + 'is not syntacitically correct email')   # same exception (EmailSyntaxError) being caught twice
         return False
     except EmailNotValidError as e:
         print('email' + email + 'is not valid email' + '. It has the error ', str(e) )
