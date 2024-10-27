@@ -40,3 +40,5 @@ kustomization.yaml
 
 # vscode settings
 .vscode/*
+
+env/*
