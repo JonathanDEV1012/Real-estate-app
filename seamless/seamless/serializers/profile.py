@@ -52,3 +52,6 @@ class ProfileImageSerializer(serializers.Serializer):
     class Meta:
         model = ProfileImages
         fields = '__all__'
+
+    def validate(self, attrs):
+        return super().validate(attrs)

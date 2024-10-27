@@ -26,12 +26,7 @@ def get_profiles(request):
     profiles = Profile.objects.all()
     result_page = paginator.paginate_queryset(profiles, request)
     serializer = ProfileAnalyticsSerializer(result_page, many=True)
-    if serializer.data:
-      return paginator.get_paginated_response(serializer.data)
-    else:
-       return paginator.get_paginated_response(serializer.error)
-    
-
+    return paginator.get_paginated_response(serializer.data)
 
 @api_view(['GET'])
 @permission_classes([IsAuthenticated, ])
@@ -53,10 +48,7 @@ def get_profile_images(request, id):
     results = ProfileImages.objects.filter(profile=profile)
     result_page = paginator.paginate_queryset(results, request)
     serializer = ProfileImageSerializer(result_page, many=True)
-    if serializer.data:
-      return paginator.get_paginated_response(serializer.data)
-    else:
-       return paginator.get_paginated_response(serializer.error)
+    return paginator.get_paginated_response(serializer.data)      # trying to access serializer.error if there’s no data, which doesn’t exist. Instead, you should add validation in your serializer and handle the response properly.
     
 
 
@@ -64,31 +56,30 @@ def get_profile_images(request, id):
 @permission_classes([IsAuthenticated])
 def create_profile_image(request, id):
     profile = get_object_or_404(Profile, pk=id)
-    if 'image' in request.FILES:
-        image_url = request.FILES['image']
-        try:
-            file_content = image_url.read()
-            file_name = image_url.name.split('.')[0]
-            file_extension = image_url.name.split('.')[-1]
 
-            s3_url = upload_to_s3(file_content, file_name, file_extension)
-            name = image_url.name
-            img = Image.objects.create(
-              name=name,
-              url=s3_url,                        #remove image=image, no field name 'image' in Image Model
-            )
-
-            profile_image = ProfileImages.objects.create(
-              profile=profile,
-              image=img,
-            )
-            return Response(ProfileImageSerializer(profile_image).data, status=status.HTTP_200_OK)
-        except Exception as e:
-            logger.error(f"Error creating profile image: {e}")
-            return Response({"error": "Cannot create profile image"}, status=status.HTTP_400_BAD_REQUEST)
-    else:
+    if 'image' not in request.FILES:
         return Response({"error": "No image provided"}, status=status.HTTP_400_BAD_REQUEST)    
-        
+    
+    image_url = request.FILES['image']
+   
+    file_content = image_url.read()
+    file_name = image_url.name.split('.')[0]
+    file_extension = image_url.name.split('.')[-1]
+
+    s3_url = upload_to_s3(file_content, file_name, file_extension)
+    name = image_url.name
+    img = Image.objects.create(
+      name=name,
+      url=s3_url,                        #remove image=image, no field name 'image' in Image Model
+    )
+
+    profile_image = ProfileImages.objects.create(
+      profile=profile,
+      image=img,
+    )
+    return Response(ProfileImageSerializer(profile_image).data, status=status.HTTP_200_OK)
+  
+    
 
 
 # Check for hard vs soft delete
@@ -100,11 +91,8 @@ def delete_profile_image(request, id, image_id):
        return Response(status=status.HTTP_401_UNAUTHORIZED)
     
     image = get_object_or_404(Image, pk=image_id)
-    try:
-      profile_image = ProfileImages.objects.get(profile=profile, image=image)
-      profile_image.active = False
-      profile_image.save()
-      return Response({"message":"Profile Image is deleted successfully"}, status=status.HTTP_204_NO_CONTENT)
-    except Exception as e:
-       logger.error(f"Error creating profile image: {e}")
-       return Response({"error": "Cannot delete profile image"}, status=status.HTTP_400_BAD_REQUEST)
+    profile_image = ProfileImages.objects.get(profile=profile, image=image)
+    profile_image.active = False
+    profile_image.save()
+    return Response({"message":"Profile Image is deleted successfully"}, status=status.HTTP_204_NO_CONTENT)
+  
