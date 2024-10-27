@@ -35,10 +35,7 @@ class InviteLeadToOnboardTests(TestCase):
 
         lead1.refresh_from_db()
         lead2.refresh_from_db()
-
-        print(f"Lead 1 invited status: {lead1.invited}")  # Debug line
-        print(f"Lead 2 invited status: {lead2.invited}")  # Debug line
-
+        
         self.assertTrue(lead1.invited)
         self.assertTrue(lead2.invited)
     
