@@ -118,17 +118,14 @@ class LeadTests(APITestCase):
         response = self.client.post(url, data)
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN) # Forbidden for non-admin users
 
-    def test_invite_leads_invalid_id(self):
-        '''
-        Test that inviting a lead with an invalid ID returns 404
-        '''
-        url = reverse('invite_leads')
-        data = {
-            'lead_ids': [999],  # Assuming 999 is an invalid ID
-        }
-
-        response = self.client.post(url, data)
-        self.assertEqual(response.status_code,status.HTTP_404_NOT_FOUND)  # Ensure it handles not found
+    def test_invite_leads_with_partial_data(self):
+          '''
+          Test that inviting leads with partial data returns 400
+          '''
+          url = reverse('invite_leads')
+          response = self.client.post(url, {'lead_ids': []})  # Sending None
+          self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+          self.assertEqual(response.data, {'error': 'No Leads Selected'})
 
     def test_get_lead_success(self):
         '''
