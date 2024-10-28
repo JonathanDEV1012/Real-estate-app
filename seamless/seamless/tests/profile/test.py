@@ -14,7 +14,7 @@ class ProfileTest(APITestCase):
     def setUp(self):
         self.username = 'testuser1'
         self.password = 'password1234'
-        self.email = 'testuser1@example.com'
+        self.email = 'testuser1@gmail.com'
 
         self.user = User.objects.create_user(
             username=self.username,

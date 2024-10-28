@@ -19,10 +19,8 @@ logger = logging.getLogger(__name__)
 @permission_classes([IsAuthenticated])
 def get_active_plan_by_profile(request, id):
     profile = get_object_or_404(Profile, pk=id)
-    print("Profile: ", profile.user)
-    print("Request User: ", request.user)
+
     if profile.user != request.user:
-       print("Request User: ", request.user)
        return Response(status=status.HTTP_401_UNAUTHORIZED)
     try:
         profile_plan = ProfilePlan.objects.get(profile=profile, is_active=True)

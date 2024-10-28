@@ -11,10 +11,10 @@ from rest_framework.permissions import AllowAny
 class SignUpView(APIView):
     def post(self, request):
         serializer = SignUpSerializer(data=request.data)
-
+        print("serializer"), serializer
         if serializer.is_valid():
             profile = serializer.save()
-
+            print("profile"), profile
             return Response({
                 'username': profile.user.username,
                 'email': profile.user.email
