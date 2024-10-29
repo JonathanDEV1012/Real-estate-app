@@ -32,9 +32,9 @@ def get_email_template_content(template, user, url):
     if template == 'password_reset':
         return [
             {
-                'full_name': user.lead.name
+                'full_name': user.username
             },{
                 'url': ''
             }]
     else:
-        [{'full_name': user.lead.name}]
+        return [{'full_name': user.username}]

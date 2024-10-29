@@ -13,7 +13,7 @@ class LeadTests(APITestCase):
         '''
         self.url = reverse("create_lead") 
         self.valid_payload = {
-            "email": "john@example.com",
+            "email": "john@gmail.com",
             "name": "John Doe",
             "industry": "Technology",
             "title": "Software Engineer",
