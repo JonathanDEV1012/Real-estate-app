@@ -14,7 +14,7 @@ def get_email_template(template):
 
 def mailchimp_transactional_view(template, user, url):
     mailchimp_template = get_email_template(template)
-    mail_content = get_email_content(template, user.lead.email)
+    mail_content = get_email_content(template, user.email)
     mailchimp_template_content = get_email_template_content(template, user, url)
     try:
         response = mailchimp_client.messages.send_template({

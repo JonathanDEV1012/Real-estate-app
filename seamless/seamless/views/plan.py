@@ -20,10 +20,8 @@ def get_plans(request):
     plans = Plan.objects.all()
     result_page = paginator.paginate_queryset(plans, request)
     serializer = PlanSerializer(result_page, many=True)
-    if serializer.data:
-      return paginator.get_paginated_response(serializer.data)
-    else:
-       return paginator.get_paginated_response(serializer.error)
+    return paginator.get_paginated_response(serializer.data)
+ 
     
 
 

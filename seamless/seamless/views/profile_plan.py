@@ -19,10 +19,8 @@ logger = logging.getLogger(__name__)
 @permission_classes([IsAuthenticated])
 def get_active_plan_by_profile(request, id):
     profile = get_object_or_404(Profile, pk=id)
-    print("Profile: ", profile.user)
-    print("Request User: ", request.user)
+
     if profile.user != request.user:
-       print("Request User: ", request.user)
        return Response(status=status.HTTP_401_UNAUTHORIZED)
     try:
         profile_plan = ProfilePlan.objects.get(profile=profile, is_active=True)
@@ -46,13 +44,7 @@ def cancel_plan(request, id):
             profile_plan.refresh_from_db()                         # TO DO: Cancel_at & cancellation_date logic
 
         return Response(ProfilePlanSerializer(profile_plan).data, status=status.HTTP_200_OK)
-    
-    except MultipleObjectsReturned:
-        return Response({"error": "Multiple active plans found. Cannot cancel."}, status=status.HTTP_409_CONFLICT)
     except Exception as e:
-        import traceback
-        traceback.print_exc()
-        logger.error("Unable to cancel plan")
         return Response({"error": "Unable to cancel plan"}, status=status.HTTP_410_GONE)
 
 
@@ -67,7 +59,7 @@ def signup_plan(request, id, plan_id):
         'profile': profile,
         'plan': plan_id               #"ProfilePlan.plan" must be a "Plan" instance
     })
-    if serializer.is_valid(raise_exception=True):
+    if serializer.is_valid(raise_exception=False):
       serializer.save()
       return Response(serializer.data, status=status.HTTP_200_OK)
     return Response(serializer.errors, status=status.HTTP_422_UNPROCESSABLE_ENTITY)

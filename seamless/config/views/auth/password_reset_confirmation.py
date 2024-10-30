@@ -11,7 +11,6 @@ class PasswordResetConfirmView(APIView):
             'new_password': request.data.get('new_password')
         }
         serializer = PasswordResetConfirmSerializer(data=data)
-
         if serializer.is_valid():
             serializer.save()  # This will update the user's password
             return Response({"message": "Password has been reset successfully."}, status=status.HTTP_200_OK)

@@ -14,7 +14,6 @@ class SignUpView(APIView):
 
         if serializer.is_valid():
             profile = serializer.save()
-
             return Response({
                 'username': profile.user.username,
                 'email': profile.user.email

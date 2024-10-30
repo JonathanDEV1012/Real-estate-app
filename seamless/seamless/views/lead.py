@@ -47,10 +47,7 @@ def invite_leads(request):
         paginator.page_size = settings.PAGE_SIZE
         result_page = paginator.paginate_queryset(leads, request)
         serializer = LeadSerializer(result_page, many=True)
-        if serializer.data:
-          return paginator.get_paginated_response(serializer.data)
-        else:
-          return paginator.get_paginated_response(serializer.error)
+        return paginator.get_paginated_response(serializer.data)
       return Response({'error': 'No Leads Selected'}, status=status.HTTP_400_BAD_REQUEST)
 
 

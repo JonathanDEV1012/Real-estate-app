@@ -24,7 +24,7 @@ def get_prompts(request):
     serializer = PromptSerializer(result_page, many=True)
     if serializer.data:
       return paginator.get_paginated_response(serializer.data)
-    else:
-       return paginator.get_paginated_response(serializer.error)
+    # else:
+    #    return paginator.get_paginated_response(serializer.errors)  #TODO: Handle errors by manually modifying model validation
     
 
