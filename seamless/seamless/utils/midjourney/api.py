@@ -66,8 +66,8 @@ def get_application_command():
     raise Exception('Unable to get application command');
   
   application_data = resp.json()
-  command = application_data.application_commands[0]
-  application_id = command.application_id
+  command = application_data["application_commands"][0]
+  application_id = command["application_id"]
   return application_id, command
 
 
@@ -84,7 +84,7 @@ def interactions_post(prompt):
         "channel_id": settings.MIDJOURNEY_CHANNEL_ID,
         "session_id": session_id,
         "data": {
-          "version": command[0].version,
+          "version": command["version"],    
           "id": application_id,
           "name": "imagine",
           "type": 1,
@@ -120,9 +120,9 @@ def retrieve_image_commands():
     # top 50 images with the most recent ones first
     # loop until components array is empty
     for img in data:
-      while len(img.components) > 0:
+      while len(img.get('components', [])) > 0:     #img variable is a dictionary
         time.sleep(10)  # time is in seconds
-      attachments_list = img.get('attachments', None)
+      attachments_list = img.get('attachments', [])
       if not attachments_list or len(attachments_list) == 0:
         raise Exception("Image url not received from Midjourney")
       
@@ -130,22 +130,26 @@ def retrieve_image_commands():
       if not img_message_id:
         raise Exception("Msg Id not received")
       
-      img_url = attachments_list[0].url
-      img_size = attachments_list[0].size
-      img_width = attachments_list[0].width
-      img_height = attachments_list[0].height
-      img_name = attachments_list[0].filename
+      first_attachment = attachments_list[0]
+      img_url = first_attachment.get('url')
+      img_size = first_attachment.get('size')
+      img_width = first_attachment.get('width')
+      img_height = first_attachment.get('height')
+      img_name = first_attachment.get('filename')
       try:
         downloaded_img = download_image_from_discord(
           img_url
         )
+        print("Image downloaded successfully", downloaded_img)
         if not downloaded_img:
+          print(f"Downloading image from URL: {img_url}")
           raise Exception(f"Failed to download image from midjourney")
         
         upload_url = upload_to_storage(
           downloaded_img,
           img_name
         )
+        print("Upload URL generated successfully", upload_url)
         if not upload_url:
           raise Exception(f"Failed to upload file to S3")
         
@@ -170,6 +174,7 @@ def retrieve_image_commands():
         presigned_response = generate_presigned_url(
           img_name
         )
+        print("presigned url generated successfully", presigned_response)
         if not presigned_response:
           raise Exception(f"Failed to get presigned url for: {img_name}")
 
