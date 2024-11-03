@@ -5,7 +5,7 @@ from .image import ImageSerializer
 from .profile import ProfileSerializer
 
 
-class ProfileAPIRequestSerializer():
+class ProfileAPIRequestSerializer(serializers.ModelSerializer):
     profile = ProfileSerializer()
     prompt = serializers.CharField(max_length=500)
     type = serializers.CharField()

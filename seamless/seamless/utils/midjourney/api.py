@@ -132,54 +132,90 @@ def retrieve_image_commands():
       
       first_attachment = attachments_list[0]
       img_url = first_attachment.get('url')
-      img_size = first_attachment.get('size')
-      img_width = first_attachment.get('width')
-      img_height = first_attachment.get('height')
       img_name = first_attachment.get('filename')
-      try:
-        downloaded_img = download_image_from_discord(
-          img_url
-        )
-        print("Image downloaded successfully", downloaded_img)
-        if not downloaded_img:
-          print(f"Downloading image from URL: {img_url}")
-          raise Exception(f"Failed to download image from midjourney")
-        
-        upload_url = upload_to_storage(
+      # Attempt to download the image
+      downloaded_img = download_image_from_discord(img_url)
+      if not downloaded_img:
+            raise Exception("Failed to download image from midjourney")
+      
+      upload_url = upload_to_storage(
           downloaded_img,
           img_name
         )
-        print("Upload URL generated successfully", upload_url)
-        if not upload_url:
-          raise Exception(f"Failed to upload file to S3")
+      if not upload_url:
+        raise Exception(f"Failed to upload file to S3")
         
-        save_success = save_image_to_model(
+        
+      img_size = first_attachment.get('size')
+      img_width = first_attachment.get('width')
+      img_height = first_attachment.get('height')
+      save_success = save_image_to_model(
           upload_url,
           img_name,
           img_width,
           img_height,
           img_size,
         )
-        if not save_success:
-          raise Exception(f"Failed to save uploaded file to image model")
+      if not save_success:
+        raise Exception(f"Failed to save uploaded file to image model")
+      
+      linked_to_profile_request = save_image_to_profile(
+        save_success,
+        img_message_id
+      )
+
+      if not linked_to_profile_request:
+        raise Exception(f"Failed to save image file to profile api request")
+
+      presigned_response = generate_presigned_url(
+        img_name
+      )
+      if not presigned_response:
+        raise Exception(f"Failed to get presigned url for: {img_name}")
+
+      return presigned_response
+    
+      # try:
+      #   downloaded_img = download_image_from_discord(
+      #     img_url
+      #   )
+      #   if not downloaded_img:
+      #     raise Exception(f"Failed to download image from midjourney")
         
-        linked_to_profile_request = save_image_to_profile(
-          save_success,
-          img_message_id
-        )
+        # upload_url = upload_to_storage(
+        #   downloaded_img,
+        #   img_name
+        # )
+        # if not upload_url:
+        #   raise Exception(f"Failed to upload file to S3")
+        
+        # save_success = save_image_to_model(
+        #   upload_url,
+        #   img_name,
+        #   img_width,
+        #   img_height,
+        #   img_size,
+        # )
+        # if not save_success:
+        #   raise Exception(f"Failed to save uploaded file to image model")
+        
+        # linked_to_profile_request = save_image_to_profile(
+        #   save_success,
+        #   img_message_id
+        # )
 
-        if not linked_to_profile_request:
-          raise Exception(f"Failed to save image file to profile api request")
+        # if not linked_to_profile_request:
+        #   raise Exception(f"Failed to save image file to profile api request")
 
-        presigned_response = generate_presigned_url(
-          img_name
-        )
-        print("presigned url generated successfully", presigned_response)
-        if not presigned_response:
-          raise Exception(f"Failed to get presigned url for: {img_name}")
+        # presigned_response = generate_presigned_url(
+        #   img_name
+        # )
+        # print("presigned url generated successfully", presigned_response)
+        # if not presigned_response:
+        #   raise Exception(f"Failed to get presigned url for: {img_name}")
 
-        return presigned_response
-      except Exception as e:
-        print(e)
+        # return presigned_response
+    # except Exception as e:
+    #   print(e)
 
   return

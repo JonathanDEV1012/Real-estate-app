@@ -43,6 +43,7 @@ urlpatterns = [
     path('api-image/<int:id>/download/', download_image, name="download_api_image"),
     path('api-image/<int:id>/', get_my_api_images, name="my_api_images"),
     path('api-image/<int:id>/feedback/', save_generation_feedback, name="feedback_api_image"),
+    path('api-image/generate/', generate_image, name = 'generate_api_image'),
 
     #Plan
     path('plan/<int:id>/', get_plan, name="get_plan"),

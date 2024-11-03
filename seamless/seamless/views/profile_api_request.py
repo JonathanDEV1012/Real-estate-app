@@ -14,7 +14,7 @@ from seamless.utils.midjourney import interactions_post
 @api_view(['POST'])
 @permission_classes([IsAuthenticated,])
 def generate_image(request):
-    data = request.body
+    data = request.data
     prompt = data.get('prompt', None)
     type = data.get('type', None)
     if not prompt or not type:
@@ -41,7 +41,7 @@ def generate_image(request):
 @permission_classes([IsAuthenticated,])
 def rate_image(request, id):
     api_image = get_object_or_404(APIRequestImages, pk=id)
-    data = request.body
+    data = request.data
     try:
       if 'rating' in data:
           rating = data['rating']
@@ -56,10 +56,11 @@ def rate_image(request, id):
 @permission_classes([IsAuthenticated,])
 def download_image(request, id):
     api_image = get_object_or_404(APIRequestImages, pk=id)
-    data = request.body
+    data = request.data
     try:
       if 'downloaded' in data:
-          api_image.downloaded = True
+          downloaded = data['downloaded']
+          api_image.downloaded = downloaded
           api_image.save()
           return Response(APIRequestImageSerializer(api_image).data, status=status.HTTP_200_OK)
     except:
@@ -71,10 +72,11 @@ def download_image(request, id):
 @permission_classes([IsAuthenticated,])
 def save_generation_feedback(request, id):
     profile_request = get_object_or_404(ProfileAPIRequest, pk=id)
-    data = request.body
+    data = request.data
     try:
       if 'feedback' in data:
-          profile_request.generation_feedback = data['feedback']
+          feedback = data['feedback']
+          profile_request.generation_feedback = feedback
           profile_request.save()
           return Response(ProfileAPIRequestSerializer(profile_request).data, status=status.HTTP_200_OK)
     except:
@@ -96,10 +98,10 @@ def get_my_api_images(request, id):
     result_page = paginator.paginate_queryset(results, request)
 
     serializer = APIRequestImageSerializer(result_page, many=True)
-    if serializer.data:
-      return paginator.get_paginated_response(serializer.data)
-    else:
-       return paginator.get_paginated_response(serializer.error)
+   #  if serializer.data:
+    return paginator.get_paginated_response(serializer.data)
+   #  else:
+   #     return paginator.get_paginated_response(serializer.errors)
 
 
 
