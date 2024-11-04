@@ -311,3 +311,5 @@ class TestRetrieveImage(TestCase):
         mock_get_api_call.return_value.ok = False
         result = retrieve_image_commands()
         self.assertEqual(result, {'Error': 'Unable to return image command'})
+
+   

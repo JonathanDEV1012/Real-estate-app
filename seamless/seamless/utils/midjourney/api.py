@@ -120,8 +120,8 @@ def retrieve_image_commands():
     # top 50 images with the most recent ones first
     # loop until components array is empty
     for img in data:
-      while len(img.get('components', [])) > 0:     #img variable is a dictionary
-        time.sleep(10)  # time is in seconds
+      # while len(img.get('components', [])) > 0:     #img variable is a dictionary
+      #   time.sleep(10)  # time is in seconds       #This loops generates an infinite loop.
       attachments_list = img.get('attachments', [])
       if not attachments_list or len(attachments_list) == 0:
         raise Exception("Image url not received from Midjourney")
