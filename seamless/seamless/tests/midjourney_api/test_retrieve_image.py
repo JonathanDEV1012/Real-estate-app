@@ -1,3 +1,4 @@
+import time
 from django.test import TestCase
 from unittest.mock import patch, Mock, MagicMock
 from io import BytesIO
@@ -286,5 +287,27 @@ class TestRetrieveImage(TestCase):
             retrieve_image_commands()
         self.assertEqual(str(context.exception), "Failed to get presigned url for: image.jpg")
 
-    
-  
+
+    @patch('seamless.utils.midjourney.api.get_api_call')
+    def test_retrieve_image_commands_empty_data(self, mock_get_api_call):
+        mock_get_api_call.return_value.ok = True
+        mock_get_api_call.return_value.json.return_value = []
+        result = retrieve_image_commands()
+        self.assertIsNone(result)
+
+    @patch('seamless.utils.midjourney.api.get_api_call')
+    def test_retrieve_image_commands_no_valid_data(self, mock_get_api_call):
+        mock_get_api_call.return_value.ok = True
+        mock_get_api_call.return_value.json.return_value = [
+            {'id': '123', 'components': []}  
+        ]
+
+        with self.assertRaises(Exception) as context:
+            retrieve_image_commands()
+        self.assertTrue('Image url not received from Midjourney' in str(context.exception))
+
+    @patch('seamless.utils.midjourney.api.get_api_call')
+    def test_retrieve_image_commands_api_failure(self, mock_get_api_call):
+        mock_get_api_call.return_value.ok = False
+        result = retrieve_image_commands()
+        self.assertEqual(result, {'Error': 'Unable to return image command'})
